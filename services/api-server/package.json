@@ -1,0 +1,30 @@
+{
+  "name": "@quiz-app/api-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/server.js",
+  "types": "dist/server.d.ts",
+  "scripts": {
+    "build": "rimraf dist && tsc -p tsconfig.json",
+    "dev": "pnpm --filter @quiz-app/types build && pnpm --filter @quiz-app/redis build && pnpm --filter @quiz-app/db build && pnpm --filter @quiz-app/queues build && node ../../scripts/with-env.mjs ../../.env tsx watch src/server.ts",
+    "grant-default-balance": "pnpm --filter @quiz-app/db build && node ../../scripts/with-env.mjs ../../.env tsx src/grant-default-balance.ts",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "seed": "pnpm --filter @quiz-app/db build && node ../../scripts/with-env.mjs ../../.env tsx src/seed.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.1.0",
+    "@quiz-app/db": "workspace:*",
+    "@quiz-app/queues": "workspace:*",
+    "@quiz-app/redis": "workspace:*",
+    "@quiz-app/types": "workspace:*",
+    "fastify": "^5.6.1",
+    "jose": "^6.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.5"
+  }
+}
